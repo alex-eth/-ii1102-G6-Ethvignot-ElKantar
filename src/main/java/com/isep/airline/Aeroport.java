@@ -1,6 +1,7 @@
 package com.isep.airline;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Aeroport {
@@ -16,9 +17,20 @@ public class Aeroport {
         this.volsAffectes = new ArrayList<>();
     }
 
+    public String getNom() {
+        return nom;
+    }
+
+    public String getVille() {
+        return ville;
+    }
+
+    public String getDescription() {
+        return description;
+    }
 
     public List<String> getVolsAffectes() {
-        return volsAffectes;
+        return Collections.unmodifiableList(volsAffectes);
     }
 
     public void affecterVol(String numeroVol) {
