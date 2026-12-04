@@ -16,7 +16,6 @@ public class Aeroport {
         this.volsAffectes = new ArrayList<>();
     }
 
-    // Press Alt + Insert here -> Getter and Setter -> select nom, ville, description -> OK
 
     public List<String> getVolsAffectes() {
         return volsAffectes;
