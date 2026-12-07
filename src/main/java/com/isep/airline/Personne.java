@@ -14,7 +14,7 @@ public abstract class Personne {
     }
 
 
-    public void obtenirInfos() {
+    public void getInfos() {
         System.out.println("ID: " + id);
         System.out.println("Name: " + name);
         System.out.println("Address: " + address);
