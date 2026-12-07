@@ -17,7 +17,11 @@ All classes reside under `src/main/java/com/isep/airline/`:
 * **`Avion`**: Manages aircraft fleet (`registration`, `model`, `capacity`), flight assignments (`assignFlight`), schedule availability checks (`checkAvailability`), and aircraft CRUD operations.
 * **`Vol`**: Handles flight scheduling (`planFlight`, `modifyFlight`, `cancelFlight`), passenger manifests (`addPassenger`, `listingPassengers`), aircraft/crew assignments, and flight CRUD operations.
 * **`Reservation`**: Links passengers to reserved flights with status tracking (`PENDING`, `CONFIRMED`, `CANCELLED`), confirmation/cancellation methods, and reservation CRUD operations.
-* **`Personne` / `Employe` / `Pilote` / `PersonnelCabine` / `Passager`**: Inheritance hierarchy modeling passengers and airline crew members.
+* **`Personne`**: Base class for all people in the system (`id`, `name`, `address`, `contact`), with getters/setters and an info display method (`getInfo`).
+* **`Employe`**: Extends `Personne`. Manages employee details and exposes the employee's role (`getRole`), inherited by `Pilote` and `PersonnelCabine`.
+* **`Pilote`**: Extends `Employe`. Manages pilot details (`license`, `flightHours`), flight assignments (`assignFlight`, `getFlight`), role retrieval (`getRole`), and pilot CRUD operations.
+* **`PersonnelCabine`**: Extends `Employe`. Manages cabin crew details (`qualification`), flight assignments (`assignFlight`, `getFlight`) linked to the cabin crew list of `Vol`, role retrieval (`getRole`), and cabin crew CRUD operations.
+* **`Passager`**: Extends `Personne`. Manages passenger details (`passport`), flight booking (`bookFlight`), reservation cancellation (`cancelReservation`), reservation lookup (`getReservations`) through `Reservation`, and passenger CRUD operations.
 * **`Main`**: Entry point demonstrating system workflows and CRUD operations across all modules.
 
 ---
