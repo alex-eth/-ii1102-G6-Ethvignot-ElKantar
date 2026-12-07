@@ -31,10 +31,12 @@ public class Main {
         System.out.println("Updated status: " + Reservation.findReservation("RES001").getStatus()
                 + " | Flights count: " + r1.getReservedFlights().size());
 
-        // 3. Test Avion, Vol UML methods & CRUD
-        Avion a1 = new Avion("F-GZNA");
+        // 3. Test Avion & Vol UML methods + CRUD
+        Avion a1 = new Avion("F-GZNA", "Boeing 777-300ER", 381);
+        Avion.addAircraft(a1);
+
         Vol v1 = new Vol("AF006", cdg, jfk, "2026-12-15 10:30", "2026-12-15 13:00");
-        v1.setAircraft(a1);
+        a1.assignFlight(v1);
         v1.addPassenger(p1);
         Vol.addFlight(v1);
 
@@ -42,10 +44,10 @@ public class Main {
         System.out.println("Flight: " + foundFlight.getFlightNumber()
                 + " (" + foundFlight.getOrigin().getNom() + " -> " + foundFlight.getDestination().getNom() + ")"
                 + " | Aircraft: " + foundFlight.getAircraft().getRegistration()
-                + " | Passengers: " + foundFlight.listingPassengers().size()
-                + " | Status: " + foundFlight.getStatus());
+                + " (" + Avion.findAircraft("F-GZNA").getModel() + ")"
+                + " | Passengers: " + foundFlight.listingPassengers().size());
 
-        Vol.updateFlight("AF006", null, null, "DELAYED");
-        System.out.println("Updated flight status: " + Vol.findFlight("AF006").getStatus());
+        System.out.println("Available at 2026-12-15 10:30? " + a1.checkAvailability("2026-12-15 10:30"));
+        System.out.println("Available at 2026-12-16 10:30? " + a1.checkAvailability("2026-12-16 10:30"));
     }
 }
