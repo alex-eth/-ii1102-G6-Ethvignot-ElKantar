@@ -1,5 +1,6 @@
 package com.isep.airline;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -38,6 +39,9 @@ public class Main {
         Vol v1 = new Vol("AF006", cdg, jfk, "2026-12-15 10:30", "2026-12-15 13:00");
         a1.assignFlight(v1);
         v1.addPassenger(p1);
+        Pilote pilot1 = new Pilote(1, "Jean Dupont", "Paris", "0600000000", 101, LocalDate.of(2020, 5, 10), "ATPL-99", 4500);
+        Pilote.addPilot(pilot1);
+        v1.assignPilot(pilot1);
         Vol.addFlight(v1);
 
         Vol foundFlight = Vol.findFlight("AF006");
