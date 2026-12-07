@@ -14,12 +14,12 @@ public abstract class Employe extends Personne {
     }
 
 
-    public abstract String obtenirRole();
-    public void obtenirInfos() {
-        super.obtenirInfos();
+    public abstract String getRole();
+    public void getInfos() {
+        super.getInfos();
         System.out.println("Employee number: " + employeeNumber);
         System.out.println("Hire date: " + hireDate);
-        System.out.println("Role: " + obtenirRole());
+        System.out.println("Role: " + getRole());
     }
 
 
