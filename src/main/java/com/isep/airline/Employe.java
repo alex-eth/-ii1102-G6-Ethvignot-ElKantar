@@ -5,8 +5,7 @@ public abstract class Employe extends Personne {
 
     protected int employeeNumber;
     protected LocalDate hireDate;
-
-    public Employe(int id, String name, String address, String contact,
+    public Employe(String id, String name, String address, String contact,
                    int employeeNumber, LocalDate hireDate) {
         super(id, name, address, contact);
         this.employeeNumber = employeeNumber;

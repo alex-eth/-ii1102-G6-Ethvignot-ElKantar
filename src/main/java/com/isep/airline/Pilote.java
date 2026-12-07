@@ -12,7 +12,7 @@ public class Pilote extends Employe {
 
 
     private static List<Pilote> pilotList = new ArrayList<>();
-    public Pilote(int id, String name, String address, String contact,
+    public Pilote(String id, String name, String address, String contact,
                   int employeeNumber, LocalDate hireDate,
                   String license, int flightHours) {
         super(id, name, address, contact, employeeNumber, hireDate);
@@ -56,9 +56,9 @@ public class Pilote extends Employe {
     }
 
 
-    public static Pilote searchPilot(int id) {
+    public static Pilote searchPilot(String id) {
         for (Pilote p : pilotList) {
-            if (p.getId() == id) {
+            if (p.getId().equals(id)) {
                 return p;
             }
         }
@@ -71,7 +71,7 @@ public class Pilote extends Employe {
 
 
 
-    public static boolean updatePilot(int id, String name, String address,
+    public static boolean updatePilot(String id, String name, String address,
                                       String contact, String license, int flightHours) {
         Pilote p = searchPilot(id);
         if (p == null) {
@@ -90,7 +90,7 @@ public class Pilote extends Employe {
     }
 
 
-    public static boolean deletePilot(int id) {
+    public static boolean deletePilot(String id) {
         Pilote p = searchPilot(id);
         if (p == null) {
             System.out.println("Pilot not found.");
