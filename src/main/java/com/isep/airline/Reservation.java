@@ -15,6 +15,10 @@ public class Reservation {
 
     private static List<Reservation> reservations = new ArrayList<Reservation>();
 
+    public static List<Reservation> getAllReservations() {
+        return reservations;
+    }
+
 
     public Reservation(String reservationNumber, Passager passenger, List<Vol> reservedFlights) {
         this.reservationNumber = reservationNumber;
