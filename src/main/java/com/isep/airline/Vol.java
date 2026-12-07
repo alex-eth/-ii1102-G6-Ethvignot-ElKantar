@@ -12,6 +12,8 @@ public class Vol {
     private String status;
     private Avion aircraft;
     private List<Passager> passengers;
+    private List<Pilote> pilots;
+    private List<PersonnalCabine> cabinCrew;
 
     private static List<Vol> flights = new ArrayList<Vol>();
 
@@ -25,13 +27,17 @@ public class Vol {
         this.arrivalTime = arrivalTime;
         this.status = "SCHEDULED";
         this.passengers = new ArrayList<Passager>();
+        this.pilots = new ArrayList<Pilote>();
+        this.cabinCrew = new ArrayList<PersonnalCabine>();
     }
 
-    
+    // 1-argument constructor
     public Vol(String flightNumber) {
         this.flightNumber = flightNumber;
         this.status = "SCHEDULED";
         this.passengers = new ArrayList<Passager>();
+        this.pilots = new ArrayList<Pilote>();
+        this.cabinCrew = new ArrayList<PersonnalCabine>();
     }
 
     // --- UML Methods ---
@@ -61,8 +67,32 @@ public class Vol {
         return passengers;
     }
 
-    // --- CRUD Methods ---
+    public void assignPilot(Pilote p) {
+        if (p != null && !pilots.contains(p)) {
+            pilots.add(p);
+            p.affectFlight(this.flightNumber);
+        }
+    }
 
+    public List<Pilote> getPilots() {
+        return pilots;
+    }
+
+    public void addCabinMember(PersonnalCabine member) {
+        if (member != null && !cabinCrew.contains(member)) {
+            cabinCrew.add(member);
+            if (member.getFlight() != this) {
+                member.assignFlight(this);
+            }
+        }
+    }
+
+    public List<PersonnalCabine> getCabinCrew() {
+        return cabinCrew;
+    }
+
+    // --- CRUD Methods ---
+    // Create
     public static boolean addFlight(Vol flight) {
         if (flight == null || findFlight(flight.getFlightNumber()) != null) {
             return false;
@@ -71,7 +101,7 @@ public class Vol {
         return true;
     }
 
-   
+    // Read
     public static Vol findFlight(String flightNumber) {
         if (flightNumber == null) return null;
         for (Vol v : flights) {
@@ -103,7 +133,7 @@ public class Vol {
         return false;
     }
 
-    
+
     public String getFlightNumber() { return flightNumber; }
     public Aeroport getOrigin() { return origin; }
     public void setOrigin(Aeroport origin) { this.origin = origin; }
