@@ -27,6 +27,16 @@ public class Vol {
         this.passengers = new ArrayList<Passager>();
     }
 
+
+    private List<PersonnalCabine> cabinCrew = new ArrayList<PersonnalCabine>();
+
+    public void addCabinMember(PersonnalCabine member) {
+        if (member != null && !cabinCrew.contains(member)) {
+            cabinCrew.add(member);
+        }
+    }
+
+    public List<PersonnalCabine> getCabinCrew() { return cabinCrew; }
     
     public Vol(String flightNumber) {
         this.flightNumber = flightNumber;
