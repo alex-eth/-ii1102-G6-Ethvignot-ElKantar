@@ -1,26 +1,32 @@
 package com.isep.airline;
 import java.time.LocalDate;
 
-
 public abstract class Employe extends Personne {
-    protected int numeroEmploye;
-    protected LocalDate dateEmbauche;
 
-    public Employe(int identifiant, String nom, String adresse, String contact,
-                   int numeroEmploye, LocalDate dateEmbauche) {
-        super(identifiant, nom, adresse, contact);
-        this.numeroEmploye = numeroEmploye;
-        this.dateEmbauche = dateEmbauche;
+    protected int employeeNumber;
+    protected LocalDate hireDate;
+
+    public Employe(int id, String name, String address, String contact,
+                   int employeeNumber, LocalDate hireDate) {
+        super(id, name, address, contact);
+        this.employeeNumber = employeeNumber;
+        this.hireDate = hireDate;
     }
 
 
     public abstract String obtenirRole();
-
     public void obtenirInfos() {
         super.obtenirInfos();
-        System.out.println("N° employee: " + numeroEmploye);
-        System.out.println("Date d'embauche : " + dateEmbauche);
-        System.out.println("Role : " + obtenirRole());
+        System.out.println("Employee number: " + employeeNumber);
+        System.out.println("Hire date: " + hireDate);
+        System.out.println("Role: " + obtenirRole());
     }
 
+
+    public int getEmployeeNumber() { return employeeNumber; }
+    public void setEmployeeNumber(int employeeNumber) { this.employeeNumber = employeeNumber; }
+    public LocalDate getHireDate() { return hireDate; }
+    public void setHireDate(LocalDate hireDate) { this.hireDate = hireDate; }
+
 }
+

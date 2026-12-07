@@ -1,36 +1,34 @@
 package com.isep.airline;
 
 public abstract class Personne {
-
-    protected int identifiant;
-    protected String nom;
-    protected String adresse;
+    protected int id;
+    protected String name;
+    protected String address;
     protected String contact;
 
-    public Personne(int identifiant, String nom, String adresse, String contact) {
-        this.identifiant = identifiant;
-        this.nom = nom;
-        this.adresse = adresse;
+    public Personne(int id, String name, String address, String contact) {
+        this.id = id;
+        this.name = name;
+        this.address = address;
         this.contact = contact;
-
     }
+
 
     public void obtenirInfos() {
-        System.out.println("ID : " + identifiant);
-        System.out.println("Nom : " + nom);
-        System.out.println("Adresse : " + adresse);
-        System.out.println("Contact : " + contact);
+        System.out.println("ID: " + id);
+        System.out.println("Name: " + name);
+        System.out.println("Address: " + address);
+        System.out.println("Contact: " + contact);
     }
 
-    public int getIdentifiant() { return identifiant; }
-    public void setIdentifiant(int identifiant) { this.identifiant = identifiant; }
-    public String getNom() { return nom; }
-    public void setNom(String nom) { this.nom = nom; }
-    public String getAdresse() { return adresse; }
-    public void setAdresse(String adresse) { this.adresse = adresse; }
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+    public String getAddress() { return address; }
+    public void setAddress(String address) { this.address = address; }
     public String getContact() { return contact; }
     public void setContact(String contact) { this.contact = contact; }
-
 }
 
 
