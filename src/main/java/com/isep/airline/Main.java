@@ -30,5 +30,22 @@ public class Main {
         r1.confirmReservation();
         System.out.println("Updated status: " + Reservation.findReservation("RES001").getStatus()
                 + " | Flights count: " + r1.getReservedFlights().size());
+
+        // 3. Test Avion, Vol UML methods & CRUD
+        Avion a1 = new Avion("F-GZNA");
+        Vol v1 = new Vol("AF006", cdg, jfk, "2026-12-15 10:30", "2026-12-15 13:00");
+        v1.setAircraft(a1);
+        v1.addPassenger(p1);
+        Vol.addFlight(v1);
+
+        Vol foundFlight = Vol.findFlight("AF006");
+        System.out.println("Flight: " + foundFlight.getFlightNumber()
+                + " (" + foundFlight.getOrigin().getNom() + " -> " + foundFlight.getDestination().getNom() + ")"
+                + " | Aircraft: " + foundFlight.getAircraft().getRegistration()
+                + " | Passengers: " + foundFlight.listingPassengers().size()
+                + " | Status: " + foundFlight.getStatus());
+
+        Vol.updateFlight("AF006", null, null, "DELAYED");
+        System.out.println("Updated flight status: " + Vol.findFlight("AF006").getStatus());
     }
 }
