@@ -133,7 +133,7 @@ public class Vol {
         return false;
     }
 
- 
+
     public String getFlightNumber() { return flightNumber; }
     public Aeroport getOrigin() { return origin; }
     public void setOrigin(Aeroport origin) { this.origin = origin; }
