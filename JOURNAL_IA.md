@@ -6,5 +6,5 @@
 
 | 2026-12-07 | #15 | Gemini | Implémentation des classes `Reservation` et `Vol` (gestion des statuts et CRUD) | Accepté | Structure claire et conforme aux spécifications (statuts `PENDING`, `CONFIRMED`, `CANCELLED` et boucles de recherche simples). |
 
-| 2026-12-07 |  | Gemini | Implémentation de la méthode  `obtenirVol` | return | AI made a more complicated method eventhough not needed  |
+| 2026-12-07 | 9 | Gemini | Implémentation de la méthode  `obtenirVol` | return | l'IA s'est compliqué la tache avec des choses inutiles qui ont été enlevé  |
 
