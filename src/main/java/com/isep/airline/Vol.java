@@ -13,6 +13,7 @@ public class Vol {
     private Avion aircraft;
     private List<Passager> passengers;
     private List<Pilote> pilots;
+    private List<PersonnalCabine> cabinCrew;
 
     private static List<Vol> flights = new ArrayList<Vol>();
 
@@ -27,14 +28,16 @@ public class Vol {
         this.status = "SCHEDULED";
         this.passengers = new ArrayList<Passager>();
         this.pilots = new ArrayList<Pilote>();
+        this.cabinCrew = new ArrayList<PersonnalCabine>();
     }
 
-    // 1-argument constructor (keeps Main.java compatible)
+    // 1-argument constructor
     public Vol(String flightNumber) {
         this.flightNumber = flightNumber;
         this.status = "SCHEDULED";
         this.passengers = new ArrayList<Passager>();
         this.pilots = new ArrayList<Pilote>();
+        this.cabinCrew = new ArrayList<PersonnalCabine>();
     }
 
     // --- UML Methods ---
@@ -73,6 +76,19 @@ public class Vol {
 
     public List<Pilote> getPilots() {
         return pilots;
+    }
+
+    public void addCabinMember(PersonnalCabine member) {
+        if (member != null && !cabinCrew.contains(member)) {
+            cabinCrew.add(member);
+            if (member.getFlight() != this) {
+                member.assignFlight(this);
+            }
+        }
+    }
+
+    public List<PersonnalCabine> getCabinCrew() {
+        return cabinCrew;
     }
 
     // --- CRUD Methods ---
@@ -117,7 +133,7 @@ public class Vol {
         return false;
     }
 
-
+ 
     public String getFlightNumber() { return flightNumber; }
     public Aeroport getOrigin() { return origin; }
     public void setOrigin(Aeroport origin) { this.origin = origin; }
