@@ -27,7 +27,7 @@ public class Vol {
         this.passengers = new ArrayList<Passager>();
     }
 
-    // 1-argument constructor (keeps Main.java compatible)
+    
     public Vol(String flightNumber) {
         this.flightNumber = flightNumber;
         this.status = "SCHEDULED";
@@ -62,7 +62,7 @@ public class Vol {
     }
 
     // --- CRUD Methods ---
-    // Create
+
     public static boolean addFlight(Vol flight) {
         if (flight == null || findFlight(flight.getFlightNumber()) != null) {
             return false;
@@ -71,7 +71,7 @@ public class Vol {
         return true;
     }
 
-    // Read
+   
     public static Vol findFlight(String flightNumber) {
         if (flightNumber == null) return null;
         for (Vol v : flights) {
@@ -103,7 +103,7 @@ public class Vol {
         return false;
     }
 
-    // --- Getters & Setters ---
+    
     public String getFlightNumber() { return flightNumber; }
     public Aeroport getOrigin() { return origin; }
     public void setOrigin(Aeroport origin) { this.origin = origin; }
